@@ -5,7 +5,7 @@ of every session and follow it. If a request conflicts with these rules, say so 
 
 ## The project
 
-- Task: <!-- write A, B or C and one sentence, e.g. "Task A: predict the venue of a paper from its title and abstract" -->
+- Task: Task A: predict the venue of a paper from its title and abstract.
 - Data: MustCite-Mini in `data/`. Load it only through the `load_*` functions in `mustcite.py`.
 
 ## Data and split
