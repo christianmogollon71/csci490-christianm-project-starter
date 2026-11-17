@@ -1,0 +1,48 @@
+{
+  "name": "data_check_task_a",
+  "time": "2026-11-17 16:24:01",
+  "config": {
+    "task": "A",
+    "source": "load_task_a()",
+    "split": "fixed by year"
+  },
+  "metrics": {
+    "per_class": {
+      "aaai": {
+        "train": 2000,
+        "val": 500,
+        "test": 500
+      },
+      "acl": {
+        "train": 2000,
+        "val": 500,
+        "test": 500
+      },
+      "cvpr": {
+        "train": 2000,
+        "val": 500,
+        "test": 500
+      },
+      "iclr": {
+        "train": 2000,
+        "val": 500,
+        "test": 500
+      },
+      "icml": {
+        "train": 2000,
+        "val": 500,
+        "test": 500
+      },
+      "neurips": {
+        "train": 2000,
+        "val": 500,
+        "test": 500
+      }
+    },
+    "per_split": {
+      "train": 12000,
+      "val": 3000,
+      "test": 3000
+    }
+  }
+}
