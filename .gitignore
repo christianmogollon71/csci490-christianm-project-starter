@@ -17,3 +17,6 @@ wandb/
 
 # OS files
 .DS_Store
+
+# Downloaded WikiArt subset (regenerate with scripts/download_selected_styles.py)
+data/wikiart_selected/

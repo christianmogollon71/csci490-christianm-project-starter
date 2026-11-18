@@ -5,21 +5,30 @@ This README is your proposal (due Thu 11/5) and, later, the front page of your p
 Replace every part in <angle brackets> and delete these comments. Keep the headings.
 -->
 
-**Author:** <your name> · CSCI 490-B9 Deep Learning, NIU, Fall 2026
+**Author:** Christian Mogollon · CSCI 490-B9 Deep Learning, NIU, Fall 2026
 
-**AI tool use:** <which tools you used (for example opencode with model X, ChatGPT), and for what>
+**AI tool use:** Used OpenCode with DeepSeek model for help writing level 0 file and github.
 
 ## 1. Task
 
-<What goes into the model, and what comes out? One or two sentences, then one example input and its label.>
+The task is to build an image-classification model that identifies the artistic style of a painting.
+Input would be a resized, digital image of a painting. The output would be one of five styles : Realism, Impressionism, Cubism, Abstract, or Expressionism.i
 
 ## 2. Motivation
 
-<Who would use this, and what makes it hard? Three to five sentences.>
+This model could be used in an app or website where somebody submits a painting recieves a predicted style.
+It could help students explore different art styles or even organize a digital art collection.
+The hard part could be identifying a painting with multiple art styles. Another challenge would be making sure the model learns the
+characteristics of each style rather than memorizing individual artists.
 
 ## 3. Data
 
 <Where the data comes from, and how it is split, and why. For MustCite-Mini, see `data/README.md`.>
+The data comes from a WikiArt dataset on Hugging Face, which contains art work images labaled by style. 
+I plan on using 1000 images from each art style, for a total of 5,000 images. I would split the data
+70% training, 15% validation, and 15% testing. For level 3 experiment, I would also create an 
+artist-disjoint split, keeping each artist's paintings in only one partition to test if the model
+can recognize styles from unknown artists.
 
 <The output of your `data_check.py`: a table of the number of examples per class (or per year, for Task C)
 and per split.>
