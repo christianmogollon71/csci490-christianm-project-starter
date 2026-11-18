@@ -5,20 +5,19 @@ of every session and follow it. If a request conflicts with these rules, say so 
 
 ## The project
 
-- Task: Task A: predict the venue of a paper from its title and abstract.
-- Data: MustCite-Mini in `data/`. Load it only through the `load_*` functions in `mustcite.py`.
+- Task: image classification: predict the artistic style of a painting from its image.
+- Data: a WikiArt subset in `data/wikiart_selected/`, listed with labels in `data/wikiart_selected/metadata.csv`.
 
 ## Data and split
 
-- The split is fixed by year: train = 2020-2023, validation = 2024, test = 2025.
+- The level 0 split is fixed and seeded (70% train, 15% validation, 15% test, drawn per style).
 - Never re-split, shuffle across splits, or move rows between splits. Never train on validation or test rows.
 - Do not edit `mustcite.py` or the files in `data/`.
 
 ## Metrics
 
-- Score every model with the matching function in `mustcite.py`: `evaluate_a`, `evaluate_b` or `evaluate_c`.
-- Task A: accuracy, macro-F1 and the confusion matrix. Task B: precision, recall and F1 of the core class,
-  and ROC-AUC (never accuracy alone). Task C: recall@10 and MRR.
+- Score every model with a style evaluation (accuracy, macro-F1 and the confusion matrix, in style-name order)
+  and save it with `save_results` from `mustcite.py`.
 
 ## The test set is used once
 

@@ -1,0 +1,60 @@
+{
+  "name": "level0_wikiart_test",
+  "time": "2026-11-17 19:38:37",
+  "config": {
+    "data": "data/wikiart_selected, 20 images per style, 5 styles",
+    "features": "32x32 RGB pixels scaled to [0,1], standardized",
+    "model": "logistic regression, C=1.0, max_iter=2000",
+    "split": "per-style 70/15/15, seed=0",
+    "image_size": 32,
+    "seed": 0
+  },
+  "metrics": {
+    "accuracy": 0.3333333333333333,
+    "macro_f1": 0.33777777777777784,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      "Abstract_Expressionism",
+      "Cubism",
+      "Expressionism",
+      "Impressionism",
+      "Realism"
+    ]
+  }
+}
