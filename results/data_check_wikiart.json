@@ -1,0 +1,49 @@
+{
+  "name": "data_check_wikiart",
+  "time": "2026-11-17 20:34:57",
+  "config": {
+    "data": "data/wikiart_selected/metadata.csv",
+    "split": "per-style 70/15/15, seed=0",
+    "classes": [
+      "Abstract_Expressionism",
+      "Cubism",
+      "Expressionism",
+      "Impressionism",
+      "Realism"
+    ]
+  },
+  "metrics": {
+    "per_class": {
+      "Abstract_Expressionism": {
+        "train": 14,
+        "val": 3,
+        "test": 3
+      },
+      "Cubism": {
+        "train": 14,
+        "val": 3,
+        "test": 3
+      },
+      "Expressionism": {
+        "train": 14,
+        "val": 3,
+        "test": 3
+      },
+      "Impressionism": {
+        "train": 14,
+        "val": 3,
+        "test": 3
+      },
+      "Realism": {
+        "train": 14,
+        "val": 3,
+        "test": 3
+      }
+    },
+    "per_split": {
+      "train": 70,
+      "val": 15,
+      "test": 15
+    }
+  }
+}

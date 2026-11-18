@@ -1,57 +1,69 @@
-"""Check the Task A data: counts per venue and split, and three samples of each venue.
+"""Check the WikiArt data: counts per style and split, and three samples of each style.
 
 Run:
     python3 data_check.py
 
 Prints a markdown table for README section 3 and writes samples.md.
+It reuses the split from level0_wikiart.py so the counts match the level 0 baseline.
 """
 
 from pathlib import Path
 
-from mustcite import VENUES, load_task_a, save_results
+import pandas as pd
+
+from level0_wikiart import METADATA, split_indices
+from mustcite import save_results
 
 SPLITS = ("train", "val", "test")
-NAMES = {"train": "Train", "val": "Validation", "test": "Test"}
-
-train, val, test = load_task_a()
-data = dict(zip(SPLITS, (train, val, test)))
-
-per_class = {
-    venue: {split: int((df.label == index).sum()) for split, df in data.items()}
-    for index, venue in enumerate(VENUES)
-}
-per_split = {split: len(df) for split, df in data.items()}
-
-print("| Class | Train | Validation | Test |")
-print("|---|---:|---:|---:|")
-for venue, counts in per_class.items():
-    cells = " | ".join(str(counts[split]) for split in SPLITS)
-    print(f"| {venue} | {cells} |")
-cells = " | ".join(str(per_split[split]) for split in SPLITS)
-print(f"| **total** | {cells} |")
-
-save_results(
-    "data_check_task_a",
-    {"per_class": per_class, "per_split": per_split},
-    {"task": "A", "source": "load_task_a()", "split": "fixed by year"},
-)
 
 
-def clean(text):
-    return " ".join(str(text).split())
+def main():
+    df = pd.read_csv(METADATA)
+    styles = sorted(df["style"].unique())
+
+    train_idx, val_idx, test_idx = split_indices(df["style"])
+    data = {
+        "train": df.iloc[train_idx],
+        "val": df.iloc[val_idx],
+        "test": df.iloc[test_idx],
+    }
+
+    per_class = {
+        style: {split: int((part["style"] == style).sum()) for split, part in data.items()}
+        for style in styles
+    }
+    per_split = {split: len(part) for split, part in data.items()}
+
+    print("| Class | Train | Validation | Test |")
+    print("|---|---:|---:|---:|")
+    for style, counts in per_class.items():
+        cells = " | ".join(str(counts[split]) for split in SPLITS)
+        print(f"| {style} | {cells} |")
+    cells = " | ".join(str(per_split[split]) for split in SPLITS)
+    print(f"| **total** | {cells} |")
+
+    save_results(
+        "data_check_wikiart",
+        {"per_class": per_class, "per_split": per_split},
+        {"data": "data/wikiart_selected/metadata.csv",
+         "split": "per-style 70/15/15, seed=0",
+         "classes": styles},
+    )
+
+    lines = [
+        "# WikiArt samples",
+        "",
+        "Three training examples per style from `data/wikiart_selected/metadata.csv`.",
+        "",
+    ]
+    for style in styles:
+        lines += [f"## {style}", ""]
+        for row in data["train"][data["train"]["style"] == style].head(3).itertuples():
+            lines += [f"![{style}]({row.image_path})", "", f"*{row.artist}*", ""]
+
+    Path(__file__).with_name("samples.md").write_text("\n".join(lines))
+    print(f"\nWrote samples.md ({3 * len(styles)} examples)")
 
 
-lines = [
-    "# Task A samples",
-    "",
-    "Three training examples per venue, from `load_task_a()` "
-    "(train = 2020-2023).",
-    "",
-]
-for index, venue in enumerate(VENUES):
-    lines += [f"## {venue}", ""]
-    for row in train[train.label == index].head(3).itertuples():
-        lines += [f"### {row.year}: {clean(row.title)}", "", clean(row.abstract), ""]
-
-Path(__file__).with_name("samples.md").write_text("\n".join(lines))
-print(f"\nWrote samples.md ({sum(1 for line in lines if line.startswith('### '))} examples)")
+if __name__ == "__main__":
+    main()
