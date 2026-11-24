@@ -1,9 +1,9 @@
 {
   "name": "data_check_wikiart",
-  "time": "2026-11-17 20:34:57",
+  "time": "2026-11-23 21:05:59",
   "config": {
-    "data": "data/wikiart_selected/metadata.csv",
-    "split": "per-style 70/15/15, seed=0",
+    "data": "Artificio/WikiArt_Full, 1000 images per style, 5 styles",
+    "split": "artist-disjoint, 70/15/15, seed=0",
     "classes": [
       "Abstract_Expressionism",
       "Cubism",
@@ -15,35 +15,68 @@
   "metrics": {
     "per_class": {
       "Abstract_Expressionism": {
-        "train": 14,
-        "val": 3,
-        "test": 3
+        "train": 700,
+        "val": 150,
+        "test": 150
       },
       "Cubism": {
-        "train": 14,
-        "val": 3,
-        "test": 3
+        "train": 700,
+        "val": 150,
+        "test": 150
       },
       "Expressionism": {
-        "train": 14,
-        "val": 3,
-        "test": 3
+        "train": 700,
+        "val": 151,
+        "test": 149
       },
       "Impressionism": {
-        "train": 14,
-        "val": 3,
-        "test": 3
+        "train": 699,
+        "val": 151,
+        "test": 150
       },
       "Realism": {
-        "train": 14,
-        "val": 3,
-        "test": 3
+        "train": 700,
+        "val": 150,
+        "test": 150
       }
     },
     "per_split": {
-      "train": 70,
-      "val": 15,
-      "test": 15
-    }
+      "train": 3499,
+      "val": 752,
+      "test": 749
+    },
+    "artists_per_class": {
+      "Abstract_Expressionism": {
+        "train": 91,
+        "val": 17,
+        "test": 18
+      },
+      "Cubism": {
+        "train": 110,
+        "val": 21,
+        "test": 20
+      },
+      "Expressionism": {
+        "train": 200,
+        "val": 41,
+        "test": 42
+      },
+      "Impressionism": {
+        "train": 176,
+        "val": 38,
+        "test": 38
+      },
+      "Realism": {
+        "train": 151,
+        "val": 29,
+        "test": 31
+      }
+    },
+    "artists_per_split": {
+      "train": 501,
+      "val": 105,
+      "test": 103
+    },
+    "shared_artists": 0
   }
 }

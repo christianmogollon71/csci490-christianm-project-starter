@@ -1,4 +1,4 @@
-# Project title
+# Classifying Painting Styles in WikiArt Images
 
 **Author:** Christian Mogollon · CSCI 490-B9 Deep Learning, NIU, Fall 2026
 
@@ -8,6 +8,7 @@
 
 The task is to build an image-classification model that identifies the artistic style of a painting.
 Input would be a resized, digital image of a painting. The output would be one of five styles: Realism, Impressionism, Cubism, Abstract Expressionism, or Expressionism.
+Example: *Houses at Murnau* by Wassily Kandinsky (1909) → `Expressionism` (see [samples.md](samples.md)).
 
 ## 2. Motivation
 
@@ -18,24 +19,28 @@ characteristics of each style rather than memorizing individual artists.
 
 ## 3. Data
 
-The data comes from a WikiArt dataset on Hugging Face, which contains art work images labaled by style. 
-I plan on using 1000 images from each art style, for a total of 5,000 images. I would split the data
-70% training, 15% validation, and 15% testing. For level 3 experiment, I would also create an 
-artist-disjoint split, keeping each artist's paintings in only one partition to test if the model
-can recognize styles from unknown artists.
+The data is `Artificio/WikiArt_Full` on Hugging Face: 103,250 paintings in 27 styles, stored as 256×256 images (3.25 GB), with title, artist, date and style for each painting. The dataset card lists no license; the images come from WikiArt.org, whose terms allow non-commercial research use, which covers this course project.
+
+I use 1,000 images from each of five styles (5,000 total), picking them round-robin across artists so one painter cannot dominate a style. The split is artist-disjoint: every painting by an artist is in exactly one split, so related samples stay together and the model cannot memorise an artist seen during training. It is about 70/15/15 and every style has at least 17 different artists in validation and 18 in test; no artist appears in more than one split (all of this is in `results/data_check_wikiart.json`).
 
 | Class | Train | Validation | Test |
 |---|---:|---:|---:|
-| Abstract_Expressionism | 14 | 3 | 3 |
-| Cubism | 14 | 3 | 3 |
-| Expressionism | 14 | 3 | 3 |
-| Impressionism | 14 | 3 | 3 |
-| Realism | 14 | 3 | 3 |
-| **total** | 70 | 15 | 15 |
+| Abstract_Expressionism | 700 | 150 | 150 |
+| Cubism | 700 | 150 | 150 |
+| Expressionism | 700 | 151 | 149 |
+| Impressionism | 699 | 151 | 150 |
+| Realism | 700 | 150 | 150 |
+| **total** | 3499 | 752 | 749 |
 
-Three examples of each class are in [samples.md](samples.md).
-Data_check was written based on my own level0 work. I noticed it had multiple artists that were in the same style.
-Going forward I will have to cap how art from the same artist can be in one style. 
+| Class | Train artists | Validation artists | Test artists |
+|---|---:|---:|---:|
+| Abstract_Expressionism | 91 | 17 | 18 |
+| Cubism | 110 | 21 | 20 |
+| Expressionism | 200 | 41 | 42 |
+| Impressionism | 176 | 38 | 38 |
+| Realism | 151 | 29 | 31 |
+
+Three examples of each class are in [samples.md](samples.md). The sample images are committed, small resized copies, because `data/wikiart_selected/` is gitignored.
 
 ## 4. Method
 
@@ -43,7 +48,9 @@ Going forward I will have to cap how art from the same artist can be in one styl
 
 | Model | Validation accuracy | Test accuracy |
 |---|---:|---:|
-| Level 0: logistic regression on 32×32 pixels | 0.60 | 0.333 |
+| Level 0: logistic regression on 8×8×8 RGB color histograms | 0.332 | 0.342 |
+
+Macro-F1 is 0.327 on validation and 0.330 on test.
 
 **Plan for the next levels.** For each, the number you expect:
 
@@ -55,11 +62,10 @@ Going forward I will have to cap how art from the same artist can be in one styl
 
 **Level 3 question:**
 
-My question is wether an art-style classifier generalizes to previously unseen artists, or does its 
-performance depend on seeing other paintings by the same artists during training.
-I will answer it by keeping a limit on how much art from one artist is allowed per style so that the
-model does not only see mainly one artist. Later I will throw in art from a new artist and see if 
-it can distinguish the proper style.
+How much of the style signal is color rather than shape and texture, now that artists are unseen?
+I will answer it by comparing the color-histogram baseline, a small CNN, and the fine-tuned Vision
+Transformer, and then repeating the two networks in grayscale. If removing color hurts some styles
+much more than others, that shows which styles are recognised mainly by their palette.
 
 ## 5. Evaluation
 
@@ -92,22 +98,25 @@ per-class recall, or which queries it gets right); include your figure from `fig
 
 | Level | Model | Validation accuracy | Test accuracy | Results file |
 |---|---|---:|---:|---|
-| 0 | logistic regression on 32×32 pixels | 0.60 | 0.333 | `results/level0_wikiart_val.json`, `results/level0_wikiart_test.json` |
+| 0 | logistic regression on 8×8×8 color histograms | 0.332 | 0.342 | `results/level0_wikiart_val.json`, `results/level0_wikiart_test.json` |
 
 ## How to run
 
 ```
 pip install -r requirements.txt
-python data_check.py           # data counts and samples.md
-python level0_wikiart.py       # level 0 on validation
-python level0_wikiart.py --test  # level 0 on test, once
+python scripts/download_selected_styles.py  # downloads ~3.25 GB, builds the 5,000-image subset
+python data_check.py                        # counts and artists per split
+python scripts/make_samples.py              # samples.md and figures/samples/
+python level0_wikiart.py                    # level 0 on validation
+python level0_wikiart.py --test             # level 0 on test, once
 ```
 
 ## Data source
 
-WikiArt images from the `huggan/wikiart` dataset on Hugging Face, subset to five styles by
-`scripts/download_selected_styles.py`. MustCite-Mini (a subset of the MustCite corpus of AI/ML papers,
-https://mustcite.com) is still in `data/` for reference; see `data/README.md`.
+WikiArt images from `Artificio/WikiArt_Full` on Hugging Face, subset to five styles by
+`scripts/download_selected_styles.py`. The dataset card declares no license; images come from
+WikiArt.org and may be used for non-commercial research. MustCite-Mini (a subset of the MustCite
+corpus of AI/ML papers, https://mustcite.com) is still in `data/` for reference; see `data/README.md`.
 
 ## Public Solutions
 1. mbellitti/wikiart-classifier
@@ -115,7 +124,7 @@ https://mustcite.com) is still in `data/` for reference; see `data/README.md`.
 WikiArt classification project using VGG16 pretrained on ImageNet, followed by fully connected classification layers. Their project discusses style, genre, and artist classification and reports 49% accuracy for its style-classification task. They collected their own WikiArt dataset
 
 What I will do different: Focus on five specific styles : Realism, Impressionism, Cubism, Abstract Expressionism, and Expressionism.
-I will compare a color-histogram logistic regression baseline, a small CNN trained from scratch, and a pretrained Vision Transformer.Main evaluation will keep one artist entirely within a split. Lastly I will will investigate how performance changes between artist-disjoint and random image-level splits, if your professor permits the random-split comparison.
+I will compare a color-histogram logistic regression baseline, a small CNN trained from scratch, and a pretrained Vision Transformer. Main evaluation keeps each artist entirely within one split, so the model is scored on artists it never saw during training.
 
 2. YavuzMuratt/wikiart-classification-act
 

@@ -1,52 +1,52 @@
 {
   "name": "level0_wikiart_test",
-  "time": "2026-11-17 19:38:37",
+  "time": "2026-11-23 21:05:50",
   "config": {
-    "data": "data/wikiart_selected, 20 images per style, 5 styles",
-    "features": "32x32 RGB pixels scaled to [0,1], standardized",
+    "data": "Artificio/WikiArt_Full, 1000 images per style, 5 styles",
+    "features": "8x8x8 RGB color histogram, L1-normalized, 128px",
     "model": "logistic regression, C=1.0, max_iter=2000",
-    "split": "per-style 70/15/15, seed=0",
-    "image_size": 32,
+    "split": "artist-disjoint, 70/15/15, seed=0",
+    "image_size": 128,
     "seed": 0
   },
   "metrics": {
-    "accuracy": 0.3333333333333333,
-    "macro_f1": 0.33777777777777784,
+    "accuracy": 0.3417890520694259,
+    "macro_f1": 0.3294802434723845,
     "confusion_matrix": [
       [
-        1,
-        0,
-        0,
-        0,
-        2
+        43,
+        31,
+        32,
+        20,
+        24
       ],
       [
-        1,
-        0,
-        0,
-        0,
-        2
+        34,
+        36,
+        29,
+        33,
+        18
       ],
       [
-        0,
-        2,
-        1,
-        0,
-        0
+        33,
+        24,
+        25,
+        37,
+        30
       ],
       [
-        0,
-        0,
-        0,
-        2,
-        1
+        14,
+        19,
+        15,
+        62,
+        40
       ],
       [
-        0,
-        0,
-        1,
-        1,
-        1
+        6,
+        11,
+        12,
+        31,
+        90
       ]
     ],
     "labels": [

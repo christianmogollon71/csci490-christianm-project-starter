@@ -1,73 +1,73 @@
 # WikiArt samples
 
-Three training examples per style from `data/wikiart_selected/metadata.csv`.
+Three training examples per style, resized so the files can be committed.
 
 ## Abstract_Expressionism
 
-![Abstract_Expressionism](data/wikiart_selected/images/Abstract_Expressionism/painting_002565.jpg)
+![Abstract_Expressionism](figures/samples/Abstract_Expressionism_1.jpg)
 
-*salvador-dali*
+**Number 6** — Ad Reinhardt, 1946 — label: `Abstract_Expressionism`
 
-![Abstract_Expressionism](data/wikiart_selected/images/Abstract_Expressionism/painting_008661.jpg)
+![Abstract_Expressionism](figures/samples/Abstract_Expressionism_2.jpg)
 
-*salvador-dali*
+**Composition in Black & Ochre** — Adja Yunkers, 1957 — label: `Abstract_Expressionism`
 
-![Abstract_Expressionism](data/wikiart_selected/images/Abstract_Expressionism/painting_002695.jpg)
+![Abstract_Expressionism](figures/samples/Abstract_Expressionism_3.jpg)
 
-*salvador-dali*
+**Taxi Cab II** — Al Held, 1959 — label: `Abstract_Expressionism`
 
 ## Cubism
 
-![Cubism](data/wikiart_selected/images/Cubism/painting_000157.jpg)
+![Cubism](figures/samples/Cubism_1.jpg)
 
-*pablo-picasso*
+**Hommage à Delaunay et Gleizes** — Adolf Fleischmann, 1938 — label: `Cubism`
 
-![Cubism](data/wikiart_selected/images/Cubism/painting_000273.jpg)
+![Cubism](figures/samples/Cubism_2.jpg)
 
-*salvador-dali*
+**Femme à la blouse jaune** — Alberto Magnelli, 1916 — label: `Cubism`
 
-![Cubism](data/wikiart_selected/images/Cubism/painting_000079.jpg)
+![Cubism](figures/samples/Cubism_3.jpg)
 
-*paul-cezanne*
+**Armchair** — Alekos Kontopoulos , 1951 — label: `Cubism`
 
 ## Expressionism
 
-![Expressionism](data/wikiart_selected/images/Expressionism/painting_000085.jpg)
+![Expressionism](figures/samples/Expressionism_1.jpg)
 
-*pablo-picasso*
+**Coach** —  Periklis Vyzantios , year unknown — label: `Expressionism`
 
-![Expressionism](data/wikiart_selected/images/Expressionism/painting_000124.jpg)
+![Expressionism](figures/samples/Expressionism_2.jpg)
 
-*martiros-saryan*
+**Houses at Murnau** —  Wassily Kandinsky, 1909 — label: `Expressionism`
 
-![Expressionism](data/wikiart_selected/images/Expressionism/painting_000246.jpg)
+![Expressionism](figures/samples/Expressionism_3.jpg)
 
-*martiros-saryan*
+**Ho To Look at an Artist** — Ad Reinhardt, year unknown — label: `Expressionism`
 
 ## Impressionism
 
-![Impressionism](data/wikiart_selected/images/Impressionism/painting_000018.jpg)
+![Impressionism](figures/samples/Impressionism_1.jpg)
 
-*eugene-boudin*
+**Figures** —  Periklis Vyzantios , year unknown — label: `Impressionism`
 
-![Impressionism](data/wikiart_selected/images/Impressionism/painting_000032.jpg)
+![Impressionism](figures/samples/Impressionism_2.jpg)
 
-*edgar-degas*
+**Argeș Valley** — Adam Baltatu, year unknown — label: `Impressionism`
 
-![Impressionism](data/wikiart_selected/images/Impressionism/painting_000023.jpg)
+![Impressionism](figures/samples/Impressionism_3.jpg)
 
-*salvador-dali*
+**Marie Gallén at the Kuhmoniemi-bridge** — Akseli Gallen-Kallela, 1890 — label: `Impressionism`
 
 ## Realism
 
-![Realism](data/wikiart_selected/images/Realism/painting_000024.jpg)
+![Realism](figures/samples/Realism_1.jpg)
 
-*boris-kustodiev*
+**At the beer garden** — Adolph Menzel, 1883 — label: `Realism`
 
-![Realism](data/wikiart_selected/images/Realism/painting_000007.jpg)
+![Realism](figures/samples/Realism_2.jpg)
 
-*pyotr-konchalovsky*
+**Bäuerin am Spinnrad** — Albert Anker, 1910 — label: `Realism`
 
-![Realism](data/wikiart_selected/images/Realism/painting_000046.jpg)
+![Realism](figures/samples/Realism_3.jpg)
 
-*ilya-repin*
+**Bison with Coyotes in the Background** — Albert Bierstadt, year unknown — label: `Realism`

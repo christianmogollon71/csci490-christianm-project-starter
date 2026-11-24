@@ -2,9 +2,11 @@
 
 Input: a painting image. Output: one of the five styles in data/wikiart_selected.
 
-The model is deliberately simple and fixed, not tuned: images are shrunk to 32x32
-RGB pixels and classified with logistic regression. Use the validation split while
-developing; evaluate the test split once, after the configuration is final.
+The model is deliberately simple and fixed, not tuned: each image becomes an 8x8x8
+RGB color histogram (512 numbers) and a logistic regression classifies it. Color
+histograms were chosen so Level 0 matches the handcrafted-feature baseline described
+in the README. The split is artist-disjoint: all paintings by one artist are in one
+split only. Use the validation split while developing; evaluate test once.
 
 Run validation:
     python level0_wikiart.py
@@ -24,41 +26,32 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.preprocessing import StandardScaler
 
 from mustcite import save_results
+from splits import artist_disjoint_split
 
 ROOT = Path(__file__).resolve().parent
 METADATA = ROOT / "data" / "wikiart_selected" / "metadata.csv"
 
-IMAGE_SIZE = 32
+IMAGE_SIZE = 128  # histograms are computed on a 128x128 copy of each painting
+BINS = 8  # 8 bins per color channel -> 8*8*8 = 512 histogram bins
 SEED = 0
-TRAIN_FRAC, VAL_FRAC = 0.70, 0.15
 
 
-def load_images(df):
-    """Load each image, resize to IMAGE_SIZE x IMAGE_SIZE, and flatten to one row of pixels."""
+def load_histograms(df):
+    """8x8x8 RGB histogram per image, normalized to sum to one."""
     rows = []
     for path in df.image_path:
         image = Image.open(ROOT / path).convert("RGB").resize((IMAGE_SIZE, IMAGE_SIZE))
-        rows.append(np.asarray(image, dtype=np.float32).ravel() / 255.0)
+        pixels = np.asarray(image, dtype=np.uint8)
+        codes = ((pixels[..., 0] // 32) * 64
+                 + (pixels[..., 1] // 32) * 8
+                 + (pixels[..., 2] // 32))
+        hist = np.bincount(codes.ravel(), minlength=BINS ** 3).astype(np.float32)
+        rows.append(hist / hist.sum())
     return np.stack(rows)
 
 
-def split_indices(labels):
-    """Seeded per-style split so every style appears in train, validation and test alike."""
-    rng = np.random.default_rng(SEED)
-    train, val, test = [], [], []
-    for style in sorted(labels.unique()):
-        idx = np.flatnonzero(labels.to_numpy() == style)
-        idx = rng.permutation(idx)
-        n_train = int(round(TRAIN_FRAC * len(idx)))
-        n_val = int(round(VAL_FRAC * len(idx)))
-        train.extend(idx[:n_train])
-        val.extend(idx[n_train:n_train + n_val])
-        test.extend(idx[n_train + n_val:])
-    return np.array(train), np.array(val), np.array(test)
-
-
 def evaluate_styles(y_true, y_pred, labels):
-    """Accuracy, macro-F1 and the confusion matrix (rows: true style, columns: predicted, label order)."""
+    """Accuracy, macro-F1 and the confusion matrix (rows: true style, columns: predicted)."""
     return {
         "accuracy": accuracy_score(y_true, y_pred),
         "macro_f1": f1_score(y_true, y_pred, average="macro", labels=labels, zero_division=0),
@@ -75,17 +68,17 @@ def main():
 
     df = pd.read_csv(METADATA)
     labels = sorted(df["style"].unique())
-    X = load_images(df)
+    X = load_histograms(df)
     y = df["style"].to_numpy()
 
-    train_idx, val_idx, test_idx = split_indices(df["style"])
+    train_idx, val_idx, test_idx = artist_disjoint_split(df)
     print(f"split sizes: train={len(train_idx)} val={len(val_idx)} test={len(test_idx)}")
 
     config = {
-        "data": "data/wikiart_selected, 20 images per style, 5 styles",
-        "features": f"{IMAGE_SIZE}x{IMAGE_SIZE} RGB pixels scaled to [0,1], standardized",
+        "data": "Artificio/WikiArt_Full, 1000 images per style, 5 styles",
+        "features": f"{BINS}x{BINS}x{BINS} RGB color histogram, L1-normalized, {IMAGE_SIZE}px",
         "model": "logistic regression, C=1.0, max_iter=2000",
-        "split": "per-style 70/15/15, seed=0",
+        "split": "artist-disjoint, 70/15/15, seed=0",
         "image_size": IMAGE_SIZE,
         "seed": SEED,
     }
