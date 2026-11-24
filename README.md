@@ -62,10 +62,11 @@ Macro-F1 is 0.327 on validation and 0.330 on test.
 
 **Level 3 question:**
 
-How much of the style signal is color rather than shape and texture, now that artists are unseen?
-I will answer it by comparing the color-histogram baseline, a small CNN, and the fine-tuned Vision
-Transformer, and then repeating the two networks in grayscale. If removing color hurts some styles
-much more than others, that shows which styles are recognised mainly by their palette.
+Can the model identify the style of an artist it has never seen, and how much does the evaluation split hide that? I will investigate how the evaluation method affects measured performance by comparing two splits:
+- an **artist-disjoint split**, where every validation and test artist is absent from training (the main split used above), and
+- a **random image-level split**, where different paintings by the same artist may appear in training, validation and test.
+
+The difference between the two accuracies measures how much the model leans on artists it has already seen. If the random split scores much higher, part of that "style" accuracy is really artist recognition, and only the artist-disjoint number shows whether the model can classify the style of a new painter. I will only use the random split to measure this gap after the settings are fixed on validation; it will not be used to tune the model.
 
 ## 5. Evaluation
 
