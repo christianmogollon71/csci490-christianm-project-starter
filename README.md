@@ -56,7 +56,7 @@ Macro-F1 is 0.327 on validation and 0.330 on test.
 
 | Level | Model | Expected accuracy on validation |
 |---|---|---:|
-| 1 | small CNN trained from scratch | 0.55 |
+| 1 | patch MLP trained from scratch | 0.55 |
 | 2 | pretrained Vision Transformer, fine-tuned | 0.75 |
 | 3 | see question below | – |
 
@@ -100,6 +100,9 @@ per-class recall, or which queries it gets right); include your figure from `fig
 | Level | Model | Validation accuracy | Test accuracy | Results file |
 |---|---|---:|---:|---|
 | 0 | logistic regression on 8×8×8 color histograms | 0.332 | 0.342 | `results/level0_wikiart_val.json`, `results/level0_wikiart_test.json` |
+| 1 | patch MLP (8×8 patches, 128-d, 2 mixer blocks) | 0.436 ± 0.006 | 0.458 ± 0.008 | `results/level1_mlp_seed{0,1,2}_val.json`, `results/level1_mlp_seed{0,1,2}_test.json`; summary in `results/level1_mlp_summary.json` |
+
+Level 1 macro-F1 is 0.431 ± 0.005 on validation and 0.454 ± 0.010 on test (mean ± standard deviation over seeds 0, 1 and 2).
 
 ## How to run
 
@@ -110,6 +113,10 @@ python data_check.py                        # counts and artists per split
 python scripts/make_samples.py              # samples.md and figures/samples/
 python level0_wikiart.py                    # level 0 on validation
 python level0_wikiart.py --test             # level 0 on test, once
+python level1_mlp.py --dropout 0.0 --test --figure figures/level1_mlp_seed0_loss.png  # level 1, seed 0
+python level1_mlp.py --seed 1 --dropout 0.0 --test   # level 1, seed 1
+python level1_mlp.py --seed 2 --dropout 0.0 --test   # level 1, seed 2
+python summarize_level1.py                  # mean ± std across the three seeds
 ```
 
 ## Data source

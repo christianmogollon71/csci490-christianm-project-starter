@@ -1,0 +1,69 @@
+{
+  "name": "level1_mlp_seed1_test",
+  "time": "2026-11-24 19:59:18",
+  "config": {
+    "data": "Artificio/WikiArt_Full, 1000 images per style, 5 styles",
+    "split": "artist-disjoint, 70/15/15, seed=0",
+    "model": "patch MLP: 8x8 patches, embed 128, 2 mixer blocks, dropout 0.0",
+    "optimizer": "AdamW lr=0.001, weight_decay=0.001",
+    "loss": "cross-entropy, label smoothing 0.1",
+    "batch_size": 64,
+    "max_epochs": 40,
+    "early_stopping_patience": 8,
+    "selection": "best validation macro-F1",
+    "augmentation": "random crop 72->64, horizontal flip, brightness/contrast jitter",
+    "image_size": 64,
+    "best_epoch": 32,
+    "epochs_run": 40,
+    "seed": 1,
+    "evaluated_on": "test"
+  },
+  "metrics": {
+    "accuracy": 0.4552736982643525,
+    "macro_f1": 0.4493648670748988,
+    "confusion_matrix": [
+      [
+        59,
+        39,
+        18,
+        19,
+        15
+      ],
+      [
+        18,
+        70,
+        15,
+        28,
+        19
+      ],
+      [
+        19,
+        25,
+        43,
+        33,
+        29
+      ],
+      [
+        9,
+        4,
+        9,
+        90,
+        38
+      ],
+      [
+        8,
+        6,
+        8,
+        49,
+        79
+      ]
+    ],
+    "labels": [
+      "Abstract_Expressionism",
+      "Cubism",
+      "Expressionism",
+      "Impressionism",
+      "Realism"
+    ]
+  }
+}

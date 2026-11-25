@@ -1,0 +1,32 @@
+{
+  "name": "level1_mlp_summary",
+  "time": "2026-11-24 20:05:20",
+  "config": {
+    "model": "patch MLP, 8x8 patches, embed 128, 2 mixer blocks, dropout 0.0",
+    "selection": "chosen on validation with seed 0, then rerun with seeds 0, 1, 2",
+    "statistic": "mean and sample standard deviation (ddof=1) over the three seeds",
+    "inputs": [
+      "results/level1_mlp_seed0_val.json",
+      "results/level1_mlp_seed1_val.json",
+      "results/level1_mlp_seed2_val.json",
+      "results/level1_mlp_seed0_test.json",
+      "results/level1_mlp_seed1_test.json",
+      "results/level1_mlp_seed2_test.json"
+    ]
+  },
+  "metrics": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "val_accuracy_mean": 0.43617021276595747,
+    "val_accuracy_std": 0.0057964081696019595,
+    "val_macro_f1_mean": 0.43121951941681086,
+    "val_macro_f1_std": 0.00531183593677222,
+    "test_accuracy_mean": 0.45794392523364486,
+    "test_accuracy_std": 0.008337781039250182,
+    "test_macro_f1_mean": 0.4536225114389576,
+    "test_macro_f1_std": 0.00966684462373935
+  }
+}
