@@ -20,3 +20,6 @@ wandb/
 
 # Downloaded WikiArt subset (regenerate with scripts/download_selected_styles.py)
 data/wikiart_selected/
+
+# Temporary copies downloaded from Colab; results/ is the source of truth
+colab_results/

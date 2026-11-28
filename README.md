@@ -2,7 +2,7 @@
 
 **Author:** Christian Mogollon · CSCI 490-B9 Deep Learning, NIU, Fall 2026
 
-**AI tool use:** Used OpenCode with DeepSeek model for help writing level 0 file and github.
+**AI tool use:** Used OpenCode with DeepSeek for help writing and debugging the Level 0 and Level 1 scripts, colab, and github.
 
 ## 1. Task
 
@@ -50,7 +50,7 @@ Three examples of each class are in [samples.md](samples.md). The sample images 
 |---|---:|---:|
 | Level 0: logistic regression on 8×8×8 RGB color histograms | 0.332 | 0.342 |
 
-Macro-F1 is 0.327 on validation and 0.330 on test.
+Macro-F1 is 0.327 on validation and 0.329 on test.
 
 **Plan for the next levels.** For each, the number you expect:
 
@@ -78,7 +78,7 @@ I score every model on validation with accuracy, macro-F1 and the confusion matr
 |---|---|
 | 11/2 – 11/8 | Work on project topic |
 | 11/9 – 11/15 | Finish project proposal, level0 and README |
-| 11/16 – 11/22 | Train a small CNN using the resized painting images (progress report 11/19: Level 1) |
+| 11/16 – 11/22 | Train a from-scratch neural model (patch MLP) using the resized painting images (progress report 11/19: Level 1) |
 | 11/23 – 11/29 | Begin work on Colab |
 | 11/30 – 12/3 | Fine-tune a pretrained Vision Transformer and prepare presentation (presentation: Level 2) |
 
@@ -86,15 +86,47 @@ I score every model on validation with accuracy, macro-F1 and the confusion matr
 
 <!-- Fill in for the progress report. See docs/project_part2_progress_report.pdf. -->
 
-**What I built.** <the model: input, layers, number of parameters, the settings you chose on validation and the values you tried>
 
-**How it compares.** <against Level 0 and against the number you expected; look past the average (confusion matrix,
-per-class recall, or which queries it gets right); include your figure from `figures/`>
+**What I built.**
 
-**What works, what does not.** <what you tried and what happened, including what did not help>
+Input was a 64×64 RGB painting with a random  64×64 crop from a 72×72 resize during training.
+The model was 8×8 patches (64 tokens), linear embedding to 128 dimensions, learned position embedding, 2 MLP-Mixer blocks (dense patch mixing and channel mixing), mean pooling, linear classifier to 5 styles; 331,397 parameters.
+Training was cross-entropy with label smoothing 0.1, AdamW (lr 1e-3, weight decay 1e-3), batch 64, at most 40 epochs, early stopping with patience 8 on validation macro-F1.
+Chosen on validation: dropout 0.0, lr 1e-3, weight decay 1e-3.
+Tried on validation (seed 0): patch 4/8/16; depth 1/2/3; embedding 128/192; dropout 0/0.2/0.4; lr 1e-3/5e-4/3e-4; weight decay 1e-3/1e-2.
 
-**What I will change.** <your Level 2 model, and your Level 3 question, revised if Level 1 taught you something>
+**How it compares.** 
 
+| Model | Validation accuracy | Validation macro-F1 | Test accuracy | Test macro-F1 |
+|---|---:|---:|---:|---:|
+| Level 0: color histogram + logistic regression | 0.332 | 0.327 | 0.342 | 0.329 |
+| Level 1: patch MLP, seeds 0–2 (mean ± std) | 0.436 ± 0.006 | 0.431 ± 0.005 | 0.458 ± 0.008 | 0.454 ± 0.010 |
+
+- Expected validation accuracy: 0.55.
+- Figure: `figures/level1_mlp_seed0_loss.png` (seed 0; best epoch 32, validation loss lowest at epoch 16).
+- Per-class test results: see the confusion matrices in `results/level1_mlp_seed{0,1,2}_test.json`.
+
+Level 0: val 0.332 accuracy / 0.327 macro-F1; test 0.342 / 0.330.
+Level 1: val 0.436 ± 0.006 / 0.431 ± 0.005; test 0.458 ± 0.008 / 0.454 ± 0.010.
+
+It beats level 0 by about +0.10 val and +0.12 test accuracy and chance by about +0.26.
+Missed validation accuracy by 0.11.
+Test recall is Abstract 0.398, Cubism 0.522, Expressionism 0.306, Impressionism 0.578, Realism 0.484. Expressionism is the failure case
+likely due to it being spread across other classes. 
+Early stopping chose epoch 32 by macro-F1, but validation loss was lowest at epoch 16 and rose afterward while train loss kept falling.
+
+
+**What works, what does not.** <the validation tuning values are in `results/level1_mlp_tune_*_val.json`>
+
+What worked: patch-based dense mixing clearly beat a flat MLP over all pixels
+What didn't work: dropout 0.4, lr 3e-4 or 5e-4, patch sizes 4 and 16, 3 mixer blocks, and embed 192 were all equal or worse on validation than the chosen setting.
+Not enough: the model overfits after ~epoch 16, and Expressionism recall stays around 0.2–0.3 even though training accuracy improves.
+Stable: three seeds vary by only ~0.006 val accuracy, so the result is not a lucky seed.
+
+**What I will change.** 
+
+Level 2: fine-tune a pretrained vision transformer . MLP has no convolutional or attention inductive bias and only ~3,500 training images
+Level 3: I will keep the artist-disjoint vs random-image-split comparison, but make it more concrete using what Level 1 showed.
 ## Results
 
 | Level | Model | Validation accuracy | Test accuracy | Results file |
@@ -132,13 +164,13 @@ corpus of AI/ML papers, https://mustcite.com) is still in `data/` for reference;
 WikiArt classification project using VGG16 pretrained on ImageNet, followed by fully connected classification layers. Their project discusses style, genre, and artist classification and reports 49% accuracy for its style-classification task. They collected their own WikiArt dataset
 
 What I will do different: Focus on five specific styles : Realism, Impressionism, Cubism, Abstract Expressionism, and Expressionism.
-I will compare a color-histogram logistic regression baseline, a small CNN trained from scratch, and a pretrained Vision Transformer. Main evaluation keeps each artist entirely within one split, so the model is scored on artists it never saw during training.
+I will compare a color-histogram logistic regression baseline, a small MLP trained from scratch, and a pretrained Vision Transformer. Main evaluation keeps each artist entirely within one split, so the model is scored on artists it never saw during training.
 
 2. YavuzMuratt/wikiart-classification-act
 
 This project uses ResNet50 pretrained on ImageNet to classify WikiArt paintings by style. It freezes the feature-extraction layers and adds custom fully connected layers with dropout. The repository includes image-loading, training, and prediction scripts, and its README describes monitoring training and validation loss and accuracy.
 
 What I will do different: Instead of centering on the project on one pretrained CNN, I will compare single handcrafted features,
-small CNN, and pretrained vision transformer. I will report accuracy, macro-F1, per-class results, and confusion matrices.
+small MLP, and pretrained vision transformer. I will report accuracy, macro-F1, per-class results, and confusion matrices.
 I will preserve artist metadata and use it to construct artist-disjoint training, validation, and test sets.
 Main focus is will concern generalizatoin to unseen artists, not whether a model can predict art styles.
