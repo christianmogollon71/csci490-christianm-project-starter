@@ -22,4 +22,5 @@ wandb/
 data/wikiart_selected/
 
 # Temporary copies downloaded from Colab; results/ is the source of truth
-colab_results/
+colab_results*/
+colab_results*.zip
