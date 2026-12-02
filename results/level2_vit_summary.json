@@ -1,0 +1,32 @@
+{
+  "name": "level2_vit_summary",
+  "time": "2026-12-01 23:09:43",
+  "config": {
+    "model": "vit_tiny_patch16_224, ImageNet-pretrained, 5,525,381 parameters, 12 transformer blocks, dropout 0.2, drop-path 0.1",
+    "selection": "chosen on validation with seed 0, then rerun with seeds 0, 1, 2",
+    "statistic": "mean and sample standard deviation (ddof=1) over the three seeds",
+    "inputs": [
+      "results/level2_vit_seed0_val.json",
+      "results/level2_vit_seed1_val.json",
+      "results/level2_vit_seed2_val.json",
+      "results/level2_vit_seed0_test.json",
+      "results/level2_vit_seed1_test.json",
+      "results/level2_vit_seed2_test.json"
+    ]
+  },
+  "metrics": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "val_accuracy_mean": 0.6622340425531915,
+    "val_accuracy_std": 0.003518286317905033,
+    "val_macro_f1_mean": 0.6639089581952624,
+    "val_macro_f1_std": 0.003613345438427824,
+    "test_accuracy_mean": 0.7022696929238985,
+    "test_accuracy_std": 0.015740755837852616,
+    "test_macro_f1_mean": 0.7018364932405082,
+    "test_macro_f1_std": 0.016999330899756075
+  }
+}

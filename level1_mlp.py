@@ -259,7 +259,7 @@ def main():
                         help="patch = MLP-Mixer style on 8x8 patches; flat = MLP on all pixels.")
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--hidden", type=int, default=128, help="Embedding size (patch) or first layer width (flat).")
-    parser.add_argument("--dropout", type=float, default=0.2)
+    parser.add_argument("--dropout", type=float, default=0.0)
     parser.add_argument("--depth", type=int, default=2, help="Number of mixer blocks (patch arch).")
     parser.add_argument("--patch", type=int, default=8)
     parser.add_argument("--weight-decay", type=float, default=WEIGHT_DECAY)

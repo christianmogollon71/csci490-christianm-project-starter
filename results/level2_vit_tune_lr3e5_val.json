@@ -1,0 +1,120 @@
+{
+  "name": "level2_vit_tune_lr3e5_val",
+  "time": "2026-12-01 21:49:54",
+  "config": {
+    "data": "Artificio/WikiArt_Full, 1000 images per style, 5 styles",
+    "split": "artist-disjoint, 70/15/15, seed=0",
+    "model": "vit_tiny_patch16_224, ImageNet-pretrained, 12 transformer blocks",
+    "parameters": 5525381,
+    "trainable_parameters": 5525381,
+    "frozen_blocks": 0,
+    "input_size": 224,
+    "head": "linear to 5 styles",
+    "optimizer": "AdamW lr=3e-05, weight_decay=0.05",
+    "scheduler": "OneCycleLR, pct_start=0.1",
+    "loss": "cross-entropy, label smoothing 0.1",
+    "batch_size": 64,
+    "max_epochs": 8,
+    "early_stopping_patience": 3,
+    "dropout": 0.0,
+    "drop_path": 0.0,
+    "augmentation": "RandomResizedCrop 224 (scale 0.65-1.0), horizontal flip, color jitter 0.2",
+    "eval_resize": "resize to 224x224",
+    "selection": "best validation macro-F1",
+    "best_epoch": 7,
+    "epochs_run": 8,
+    "train_seconds": 548.5,
+    "seed": 0,
+    "device": "mps"
+  },
+  "metrics": {
+    "accuracy": 0.6476063829787234,
+    "macro_f1": 0.6471919062093796,
+    "confusion_matrix": [
+      [
+        114,
+        15,
+        13,
+        2,
+        6
+      ],
+      [
+        6,
+        118,
+        19,
+        5,
+        2
+      ],
+      [
+        21,
+        28,
+        79,
+        18,
+        5
+      ],
+      [
+        2,
+        0,
+        23,
+        91,
+        35
+      ],
+      [
+        4,
+        0,
+        19,
+        42,
+        85
+      ]
+    ],
+    "labels": [
+      "Abstract_Expressionism",
+      "Cubism",
+      "Expressionism",
+      "Impressionism",
+      "Realism"
+    ],
+    "history": {
+      "train_loss": [
+        1.646269605888166,
+        1.1644488178889865,
+        1.0376811759851428,
+        0.9616405581978261,
+        0.9124611468954269,
+        0.8657106654444365,
+        0.8519328997863569,
+        0.8460842474899009
+      ],
+      "val_loss": [
+        1.2681414015749668,
+        1.1488974348027656,
+        1.1399221876834302,
+        1.0869975521209392,
+        1.0825298999218231,
+        1.0787693186009184,
+        1.0718466297109077,
+        1.073050506571506
+      ],
+      "val_accuracy": [
+        0.5132978723404256,
+        0.5824468085106383,
+        0.5851063829787234,
+        0.6476063829787234,
+        0.6436170212765957,
+        0.6436170212765957,
+        0.6476063829787234,
+        0.6462765957446809
+      ],
+      "val_macro_f1": [
+        0.5034378647196983,
+        0.5778913135120856,
+        0.5837337501753688,
+        0.646895832117918,
+        0.642861258169175,
+        0.6430704004708094,
+        0.6471919062093796,
+        0.6458126757293198
+      ]
+    }
+  }
+}

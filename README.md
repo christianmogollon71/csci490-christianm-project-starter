@@ -106,7 +106,7 @@ Tried on validation (seed 0): patch 4/8/16; depth 1/2/3; embedding 128/192; drop
 - Figure: `figures/level1_mlp_seed0_loss.png` (seed 0; best epoch 32, validation loss lowest at epoch 16).
 - Per-class test results: see the confusion matrices in `results/level1_mlp_seed{0,1,2}_test.json`.
 
-Level 0: val 0.332 accuracy / 0.327 macro-F1; test 0.342 / 0.330.
+Level 0: val 0.332 accuracy / 0.327 macro-F1; test 0.342 / 0.329.
 Level 1: val 0.436 ± 0.006 / 0.431 ± 0.005; test 0.458 ± 0.008 / 0.454 ± 0.010.
 
 It beats level 0 by about +0.10 val and +0.12 test accuracy and chance by about +0.26.
@@ -133,8 +133,11 @@ Level 3: I will keep the artist-disjoint vs random-image-split comparison, but m
 |---|---|---:|---:|---|
 | 0 | logistic regression on 8×8×8 color histograms | 0.332 | 0.342 | `results/level0_wikiart_val.json`, `results/level0_wikiart_test.json` |
 | 1 | patch MLP (8×8 patches, 128-d, 2 mixer blocks) | 0.436 ± 0.006 | 0.458 ± 0.008 | `results/level1_mlp_seed{0,1,2}_val.json`, `results/level1_mlp_seed{0,1,2}_test.json`; summary in `results/level1_mlp_summary.json` |
+| 2 | pretrained ViT-Tiny (12 blocks, 5,525,381 parameters), fine-tuned | 0.662 ± 0.004 | 0.702 ± 0.016 | `results/level2_vit_seed{0,1,2}_val.json`, `results/level2_vit_seed{0,1,2}_test.json`; summary in `results/level2_vit_summary.json` |
 
 Level 1 macro-F1 is 0.431 ± 0.005 on validation and 0.454 ± 0.010 on test (mean ± standard deviation over seeds 0, 1 and 2).
+
+Level 2 macro-F1 is 0.664 ± 0.004 on validation and 0.702 ± 0.017 on test (mean ± standard deviation over seeds 0, 1 and 2).
 
 ## How to run
 
@@ -149,6 +152,10 @@ python level1_mlp.py --dropout 0.0 --test --figure figures/level1_mlp_seed0_loss
 python level1_mlp.py --seed 1 --dropout 0.0 --test   # level 1, seed 1
 python level1_mlp.py --seed 2 --dropout 0.0 --test   # level 1, seed 2
 python summarize_level1.py                  # mean ± std across the three seeds
+python level2_vit.py --seed 0 --test --figure figures/level2_vit_seed0_loss.png  # level 2, seed 0
+python level2_vit.py --seed 1 --test   # level 2, seed 1
+python level2_vit.py --seed 2 --test   # level 2, seed 2
+python summarize_level2.py                  # mean ± std across the three seeds
 ```
 
 ## Data source

@@ -1,0 +1,79 @@
+{
+  "name": "level2_vit_seed0_test",
+  "time": "2026-12-01 22:41:00",
+  "config": {
+    "data": "Artificio/WikiArt_Full, 1000 images per style, 5 styles",
+    "split": "artist-disjoint, 70/15/15, seed=0",
+    "model": "vit_tiny_patch16_224, ImageNet-pretrained, 12 transformer blocks",
+    "parameters": 5525381,
+    "trainable_parameters": 5525381,
+    "frozen_blocks": 0,
+    "input_size": 224,
+    "head": "linear to 5 styles",
+    "optimizer": "AdamW lr=0.0001, weight_decay=0.05",
+    "scheduler": "OneCycleLR, pct_start=0.1",
+    "loss": "cross-entropy, label smoothing 0.1",
+    "batch_size": 64,
+    "max_epochs": 12,
+    "early_stopping_patience": 3,
+    "dropout": 0.2,
+    "drop_path": 0.1,
+    "augmentation": "RandomResizedCrop 224 (scale 0.65-1.0), horizontal flip, color jitter 0.2",
+    "eval_resize": "resize to 224x224",
+    "selection": "best validation macro-F1",
+    "best_epoch": 7,
+    "epochs_run": 10,
+    "train_seconds": 720.0,
+    "seed": 0,
+    "device": "mps",
+    "evaluated_on": "test"
+  },
+  "metrics": {
+    "accuracy": 0.7156208277703605,
+    "macro_f1": 0.7174264494449859,
+    "confusion_matrix": [
+      [
+        122,
+        9,
+        15,
+        2,
+        2
+      ],
+      [
+        7,
+        106,
+        29,
+        5,
+        3
+      ],
+      [
+        10,
+        22,
+        96,
+        15,
+        6
+      ],
+      [
+        7,
+        0,
+        13,
+        106,
+        24
+      ],
+      [
+        2,
+        0,
+        16,
+        26,
+        106
+      ]
+    ],
+    "labels": [
+      "Abstract_Expressionism",
+      "Cubism",
+      "Expressionism",
+      "Impressionism",
+      "Realism"
+    ]
+  }
+}
