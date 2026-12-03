@@ -127,6 +127,9 @@ Stable: three seeds vary by only ~0.006 val accuracy, so the result is not a luc
 
 Level 2: fine-tune a pretrained vision transformer . MLP has no convolutional or attention inductive bias and only ~3,500 training images
 Level 3: I will keep the artist-disjoint vs random-image-split comparison, but make it more concrete using what Level 1 showed.
+
+**Level 2 note.** I fine-tuned timm's `vit_tiny_patch16_224` (ImageNet-pretrained, 5,525,381 parameters, 12 transformer blocks) for 12 epochs with dropout 0.2, drop-path 0.1 and lr 1e-4, after choosing the setting on validation. Validation accuracy is 0.662 ± 0.004 (macro-F1 0.664 ± 0.004) and test accuracy is 0.702 ± 0.016 (macro-F1 0.702 ± 0.017), against 0.436/0.458 validation/test accuracy for Level 1. Test was evaluated once per seed. Files are `results/level2_vit_seed{0,1,2}_{val,test}.json`, the summary is `results/level2_vit_summary.json`, and the figure is `figures/level2_vit_seed0_loss.png`.
+
 ## Results
 
 | Level | Model | Validation accuracy | Test accuracy | Results file |
